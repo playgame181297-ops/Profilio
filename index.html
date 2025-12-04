@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройки Профиля | Обновленный Дизайн</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #007bff; /* Яркий синий */
+            --secondary-color: #6c757d; /* Серый */
+            --background-light: #f8f9fa;
+            --background-dark: #ffffff;
+            --text-dark: #343a40;
+            --text-light: #495057;
+            --border-color: #dee2e6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background-light);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: var(--text-dark);
+        }
+
+        .settings-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            background-color: var(--background-dark);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            min-height: 700px;
+        }
+
+        /* --- Боковая Навигация --- */
+        .sidebar {
+            width: 250px;
+            padding: 30px 20px;
+            background-color: #e9ecef; /* Более светлый серый для контраста */
+            border-right: 1px solid var(--border-color);
+        }
+
+        .sidebar-header {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background-color 0.2s, color 0.2s;
+            font-weight: 500;
+        }
+
+        .nav-link i {
+            margin-right: 10px;
+            font-size: 16px;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* --- Основной Контент --- */
+        .main-content {
+            flex-grow: 1;
+            padding: 40px;
+        }
+
+        .main-content h2 {
+            font-size: 28px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        /* --- Секции Форм --- */
+        .form-section {
+            margin-bottom: 40px;
+        }
+
+        .form-section h3 {
+            font-size: 20px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-label {
+            font-size: 14px;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .form-input, .form-select {
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            color: var(--text-dark);
+            background: white;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+        }
+
+        /* --- Профиль/Аватар --- */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .avatar-box {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .profile-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .profile-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .profile-id {
+            color: var(--secondary-color);
+            font-size: 14px;
+        }
+
+        .save-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background-color 0.2s, transform 0.2s;
+            float: right;
+            margin-top: 30px;
+        }
+
+        .save-btn:hover {
+            background-color: #0056b3;
+            transform: translateY(-1px);
+        }
+        
+        /* --- Email, Безопасность, Уведомления (Дополнительные функции) --- */
+        .email-list-item, .security-item, .notification-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: var(--background-light);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .email-details span {
+            display: block;
+        }
+        
+        .email-status {
+            font-size: 12px;
+            color: #28a745;
+            font-weight: 600;
+        }
+        
+        .action-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        
+        .action-link:hover {
+            color: #0056b3;
+            text-decoration: underline;
+        }
+
+        .security-item strong {
+            font-weight: 600;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 28px;
+        }
+        
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(22px);
+        }
+
+
+        /* --- АДАПТИВНОСТЬ --- */
+        @media (max-width: 992px) {
+            .settings-container {
+                flex-direction: column;
+                min-height: auto;
+            }
+            
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+            
+            .sidebar-header {
+                text-align: center;
+            }
+
+            .sidebar-nav {
+                display: flex;
+                overflow-x: auto;
+                padding-bottom: 10px; /* Для скроллбара */
+            }
+
+            .nav-link {
+                flex-shrink: 0;
+                margin-right: 10px;
+                margin-bottom: 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            body {
+                padding: 10px;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            .main-content h2 {
+                font-size: 24px;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .avatar-box {
+                margin: 0 auto 15px auto;
+            }
+            
+            .profile-details {
+                align-items: center;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .save-btn {
+                float: none;
+                width: 100%;
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="settings-container">
+        <div class="sidebar">
+            <div class="sidebar-header">Настройки</div>
+            <nav class="sidebar-nav">
+                <a href="#general" class="nav-link active" data-target="general-section"><i class="fas fa-user-circle"></i> Общие</a>
+                <a href="#security" class="nav-link" data-target="security-section"><i class="fas fa-lock"></i> Безопасность</a>
+                <a href="#notifications" class="nav-link" data-target="notifications-section"><i class="fas fa-bell"></i> Уведомления</a>
+                <a href="#privacy" class="nav-link" data-target="privacy-section"><i class="fas fa-shield-alt"></i> Приватность</a>
+            </nav>
+        </div>
+        <div class="main-content">
+            <h2>Общие Настройки Профиля</h2>
+            
+            <div class="profile-header">
+                <div class="avatar-box">SA</div>
+                <div class="profile-details">
+                    <div class="profile-name">Suleimenova Alua</div>
+                    <div class="profile-id">ID: 987654</div>
+                </div>
+            </div>
+
+            <div id="general-section" class="form-section active-section">
+                <h3>Основная Информация</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Полное Имя</label>
+                        <input type="text" class="form-input" value="Suleimenova Alua">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Имя Пользователя/Никнейм</label>
+                        <input type="text" class="form-input" value="Alua_S">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Пол</label>
+                        <select class="form-select">
+                            <option>Мужской</option>
+                            <option selected>Женский</option>
+                            <option>Другой</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Страна</label>
+                        <select class="form-select">
+                            <option selected>Казахстан</option>
+                            <option>Россия</option>
+                            <option>США</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Язык Интерфейса</label>
+                        <select class="form-select">
+                            <option selected>Русский</option>
+                            <option>English</option>
+                            <option>Қазақ</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Часовой Пояс</label>
+                        <select class="form-select">
+                            <option selected>GMT+6 (Алматы)</option>
+                            <option>GMT+3 (Москва)</option>
+                            <option>GMT-5 (Нью-Йорк)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <h3>Управление Email</h3>
+                <div class="email-list-item">
+                    <div class="email-details">
+                        <span class="email-address">Suleimenova@gmail.com</span>
+                        <span class="email-status">Основной (Подтвержден)</span>
+                    </div>
+                    <a href="#" class="action-link">Изменить</a>
+                </div>
+                <div class="email-list-item">
+                    <div class="email-details">
+                        <span class="email-address">work.alua@outlook.com</span>
+                        <span class="email-status" style="color: #ffc107;">Не подтвержден</span>
+                    </div>
+                    <a href="#" class="action-link">Подтвердить</a>
+                </div>
+                <button class="save-btn" style="background-color: var(--secondary-color); float: none;">+ Добавить Email</button>
+            </div>
+
+            <div id="security-section" class="form-section" style="display:none;">
+                <h3>Настройки Безопасности</h3>
+                <div class="security-item">
+                    <strong>Сменить Пароль</strong>
+                    <a href="#" class="action-link">Перейти</a>
+                </div>
+                <div class="security-item">
+                    <strong>Двухфакторная Аутентификация (2FA)</strong>
+                    <span style="color: #28a745; font-weight: 600;">Включено</span>
+                </div>
+                <div class="security-item">
+                    <strong>Активные Сессии</strong>
+                    <a href="#" class="action-link">Управление</a>
+                </div>
+                <div class="security-item">
+                    <strong>Биометрический Вход (Touch ID)</strong>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <h3>Журнал Активности</h3>
+                <div class="security-item">
+                    <span>Последний вход: 04.12.2025, 14:58 (Almaty, Chrome)</span>
+                </div>
+            </div>
+
+            <div id="notifications-section" class="form-section" style="display:none;">
+                <h3>Уведомления По Электронной Почте</h3>
+                <div class="notification-item">
+                    <span>Обновления Продукта и Новости</span>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="notification-item">
+                    <span>Еженедельный Отчет о Деятельности</span>
+                    <label class="switch">
+                        <input type="checkbox">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <h3>Push-уведомления</h3>
+                <div class="notification-item">
+                    <span>Новые Сообщения</span>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="notification-item">
+                    <span>Упоминания и Ответы</span>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+            
+             <div id="privacy-section" class="form-section" style="display:none;">
+                <h3>Управление Данными</h3>
+                <p style="color: var(--secondary-color); margin-bottom: 20px;">Управляйте тем, как ваши данные используются и кому они доступны.</p>
+                <div class="security-item">
+                    <strong>Настройки Видимости Профиля</strong>
+                    <a href="#" class="action-link">Настроить</a>
+                </div>
+                <div class="security-item">
+                    <strong>Запрос на Экспорт Данных</strong>
+                    <a href="#" class="action-link">Создать Запрос</a>
+                </div>
+                <div class="security-item">
+                    <strong>Удаление Аккаунта</strong>
+                    <a href="#" class="action-link" style="color: #dc3545;">Удалить</a>
+                </div>
+            </div>
+
+            <button class="save-btn"><i class="fas fa-save"></i> Сохранить Изменения</button>
+            <div style="clear: both;"></div>
+
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.form-section');
+            const mainTitle = document.querySelector('.main-content h2');
+
+            // Показать/скрыть секции и обновить активную ссылку
+            function switchSection(targetId, title) {
+                sections.forEach(section => {
+                    section.style.display = 'none';
+                });
+                document.getElementById(targetId).style.display = 'block';
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                });
+                
+                document.querySelector(`[data-target="${targetId}"]`).classList.add('active');
+                mainTitle.textContent = title;
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('data-target');
+                    const titleText = this.textContent.trim();
+                    switchSection(targetId, titleText + " Настройки");
+                });
+            });
+
+            // Инициализация первой секции
+            switchSection('general-section', 'Общие Настройки Профиля');
+            
+            // Заглушки для кнопок
+            document.querySelector('.save-btn').addEventListener('click', function() {
+                alert('Изменения сохранены!');
+            });
+        });
+    </script>
+</body>
+</html>
